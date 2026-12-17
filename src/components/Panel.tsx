@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { GlassButton } from "./GlassButton";
+import { Icon } from "./Icon";
 
 interface Props {
   loading?: boolean;
@@ -16,7 +17,9 @@ export function Panel({ loading, error, onRefresh, toolbar, count, children }: P
       <div className="panel-bar">
         {onRefresh && (
           <GlassButton onClick={onRefresh}>
-            {loading ? "Refreshing…" : "↻ Refresh"}
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Icon name="refresh" size={14} /> {loading ? "Refreshing…" : "Refresh"}
+            </span>
           </GlassButton>
         )}
         {toolbar}

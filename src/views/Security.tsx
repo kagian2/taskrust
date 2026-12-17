@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { GlassButton } from "../components/GlassButton";
+import { Icon } from "../components/Icon";
 import { useProtection } from "../store/protection";
 import { useSettings } from "../store/settings";
 import { verifySignature, fileHash, mcjarguardScan, virustotalLookup, firewallUnblock } from "../lib/ipc";
@@ -32,7 +33,7 @@ export function Security() {
         <h3>Scan a file</h3>
         <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
           <div className="search" style={{ minWidth: 0, flex: 1 }}>
-            <span>📄</span>
+            <Icon name="file" size={15} />
             <input placeholder="C:\path\to\file.exe or .jar" value={path} onChange={(e) => setPath(e.target.value)} />
           </div>
           <GlassButton onClick={async () => {
@@ -41,10 +42,10 @@ export function Security() {
           }}>Browse…</GlassButton>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <GlassButton disabled={busy} onClick={() => run("Signature", () => verifySignature(path))}>🔏 Signature</GlassButton>
-          <GlassButton disabled={busy} onClick={() => run("SHA-256", () => fileHash(path))}>#️⃣ Hash</GlassButton>
-          <GlassButton disabled={busy} variant="primary" onClick={() => run("MCJarGuard", () => mcjarguardScan(path))}>🛡 MCJarGuard scan</GlassButton>
-          <GlassButton disabled={busy} onClick={() => run("VirusTotal", async () => virustotalLookup(await fileHash(path), vtKey))}>🧪 VirusTotal</GlassButton>
+          <GlassButton disabled={busy} onClick={() => run("Signature", () => verifySignature(path))}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="lock" size={14} /> Signature</span></GlassButton>
+          <GlassButton disabled={busy} onClick={() => run("SHA-256", () => fileHash(path))}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="hash" size={14} /> Hash</span></GlassButton>
+          <GlassButton disabled={busy} variant="primary" onClick={() => run("MCJarGuard", () => mcjarguardScan(path))}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="security" size={14} /> MCJarGuard scan</span></GlassButton>
+          <GlassButton disabled={busy} onClick={() => run("VirusTotal", async () => virustotalLookup(await fileHash(path), vtKey))}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="beaker" size={14} /> VirusTotal</span></GlassButton>
         </div>
         {out && <pre style={{ marginTop: 14, maxHeight: 260, overflow: "auto", background: "hsla(0,0%,0%,0.25)", padding: 14, borderRadius: 12, fontSize: 11.5, whiteSpace: "pre-wrap" }}>{out}</pre>}
       </div>

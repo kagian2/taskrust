@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSystem } from "../store/system";
 import { Chart } from "../components/Chart";
 import { Sparkline } from "../components/Sparkline";
+import { Icon } from "../components/Icon";
 import { bytes, duration, pct, rate } from "../lib/format";
 
 type Focus = "all" | "cpu" | "mem" | "net" | "disk";
@@ -132,7 +133,7 @@ export function Performance() {
             {r.id !== "all" ? (
               <div className="spark"><Sparkline data={r.hist} color={r.color} max={r.max} height={30} /></div>
             ) : (
-              <div className="spark" style={{ display: "grid", placeItems: "center", color: "hsl(var(--accent))" }}>▦</div>
+              <div className="spark" style={{ display: "grid", placeItems: "center", color: "hsl(var(--accent))" }}><Icon name="overview" size={18} /></div>
             )}
             <div className="meta"><div className="t">{r.name}</div><div className="v">{r.val}</div></div>
           </div>

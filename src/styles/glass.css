@@ -351,6 +351,7 @@ code, .mono { font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
 @keyframes spin { to { transform: rotate(360deg); } }
 .err-box { padding: 11px 14px; margin: 10px 14px; border-radius: 9px; background: hsl(2 60% 50% / 0.12); border: 1px solid hsl(2 60% 55% / 0.3); color: hsl(2 85% 76%); font-size: 12px; }
 
+.btn-ico { display: inline-flex; align-items: center; gap: 6px; }
 .pill { font-size: 11px; font-weight: 650; padding: 2px 9px; border-radius: 6px; white-space: nowrap; }
 .pill.ok, .pill.run { background: hsl(var(--c-live) / 0.16); color: hsl(var(--c-live)); }
 .pill.stop { background: var(--panel-2); color: var(--fg-dim); }

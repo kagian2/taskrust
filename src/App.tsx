@@ -17,30 +17,31 @@ import { KillList } from "./views/KillList";
 import { About } from "./views/About";
 import { Disks, Ports, Users, InstalledApps, Events, Sensors } from "./views/Monitors";
 import { Logo } from "./components/Logo";
+import { Icon } from "./components/Icon";
 import { CommandPalette } from "./components/CommandPalette";
 
 const GROUPS: { group: string; items: { id: Tab; icon: string; label: string }[] }[] = [
   { group: "Monitor", items: [
-    { id: "overview", icon: "▣", label: "Overview" },
-    { id: "processes", icon: "▦", label: "Processes" },
-    { id: "performance", icon: "📈", label: "Performance" },
-    { id: "disks", icon: "💽", label: "Disks" },
-    { id: "sensors", icon: "🌡", label: "Sensors & cooling" },
-    { id: "hardware", icon: "🧩", label: "Hardware" },
+    { id: "overview", icon: "overview", label: "Overview" },
+    { id: "processes", icon: "processes", label: "Processes" },
+    { id: "performance", icon: "performance", label: "Performance" },
+    { id: "disks", icon: "disks", label: "Disks" },
+    { id: "sensors", icon: "sensors", label: "Sensors & cooling" },
+    { id: "hardware", icon: "hardware", label: "Hardware" },
   ]},
   { group: "Protect", items: [
-    { id: "power", icon: "⚡", label: "Governor" },
-    { id: "killlist", icon: "⛔", label: "Kill list" },
-    { id: "events", icon: "🔔", label: "Events" },
-    { id: "security", icon: "🛡", label: "Security" },
+    { id: "power", icon: "power", label: "Governor" },
+    { id: "killlist", icon: "killlist", label: "Kill list" },
+    { id: "events", icon: "events", label: "Events" },
+    { id: "security", icon: "security", label: "Security" },
   ]},
   { group: "System", items: [
-    { id: "apps", icon: "📦", label: "Installed apps" },
-    { id: "startup", icon: "🚀", label: "Startup apps" },
-    { id: "services", icon: "⚙", label: "Services" },
-    { id: "users", icon: "👤", label: "Users" },
-    { id: "network", icon: "🌐", label: "Network" },
-    { id: "ports", icon: "🔌", label: "Ports" },
+    { id: "apps", icon: "apps", label: "Installed apps" },
+    { id: "startup", icon: "startup", label: "Startup apps" },
+    { id: "services", icon: "services", label: "Services" },
+    { id: "users", icon: "users", label: "Users" },
+    { id: "network", icon: "network", label: "Network" },
+    { id: "ports", icon: "ports", label: "Ports" },
   ]},
 ];
 
@@ -85,11 +86,13 @@ export default function App() {
             <div className="name">Task<span>Rust</span></div>
             <div className="sub">SYSTEM MONITOR</div>
           </div>
-          <span className="collapse" onClick={() => setS({ sidebarCollapsed: !collapsed })}>{collapsed ? "»" : "«"}</span>
+          <span className="collapse" onClick={() => setS({ sidebarCollapsed: !collapsed })}>
+            <Icon name={collapsed ? "chevrons-right" : "chevrons-left"} size={16} />
+          </span>
         </div>
 
         <div className="quicknav" onClick={() => setPalette(true)}>
-          <span>⌕</span><span className="qn-lbl">Quick navigation</span><span className="kbd">Ctrl K</span>
+          <Icon name="search" size={15} /><span className="qn-lbl">Quick navigation</span><span className="kbd">Ctrl K</span>
         </div>
 
         {GROUPS.map((g) => (
@@ -97,7 +100,7 @@ export default function App() {
             <div className="nav-group">{g.group.toUpperCase()}</div>
             {g.items.map((n) => (
               <div key={n.id} className={`nav-item ${tab === n.id ? "active" : ""}`} onClick={() => setTab(n.id)} title={n.label}>
-                <span className="ico">{n.icon}</span><span className="lbl">{n.label}</span>
+                <span className="ico"><Icon name={n.icon} size={16} /></span><span className="lbl">{n.label}</span>
               </div>
             ))}
           </div>
@@ -106,10 +109,10 @@ export default function App() {
         <div className="nav-spacer" />
         <div className="nav-group">TASKRUST</div>
         <div className={`nav-item ${tab === "settings" ? "active" : ""}`} onClick={() => setTab("settings")} title="Settings">
-          <span className="ico">⚙</span><span className="lbl">Settings</span>
+          <span className="ico"><Icon name="settings" size={16} /></span><span className="lbl">Settings</span>
         </div>
         <div className={`nav-item ${tab === "about" ? "active" : ""}`} onClick={() => setTab("about")} title="About">
-          <span className="ico">ⓘ</span><span className="lbl">About</span>
+          <span className="ico"><Icon name="about" size={16} /></span><span className="lbl">About</span>
         </div>
       </aside>
 
@@ -119,7 +122,7 @@ export default function App() {
           <div className="spacer" />
           {searchable && (
             <div className="search">
-              <span>⌕</span>
+              <Icon name="search" size={15} />
               <input placeholder="Search…" value={query} onChange={(e) => setQuery(e.target.value)} />
             </div>
           )}

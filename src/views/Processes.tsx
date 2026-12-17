@@ -4,6 +4,7 @@ import { useSettings } from "../store/settings";
 import { useUI } from "../store/ui";
 import { bytes, pct, rate } from "../lib/format";
 import { GlassButton } from "../components/GlassButton";
+import { Icon } from "../components/Icon";
 import { ContextMenu, MenuState } from "../components/ContextMenu";
 import {
   killProcess, killTree, suspendProcess, resumeProcess, setPriority, openLocation, ProcInfo,
@@ -84,9 +85,9 @@ export function Processes({ query }: { query: string }) {
   return (
     <div className="view" style={{ display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", gap: 8, padding: "10px 12px", flexWrap: "wrap", alignItems: "center" }}>
-        <GlassButton variant="danger" disabled={sel == null} onClick={() => selected && kill(selected.pid, selected.name)}>⨯ End task</GlassButton>
-        <GlassButton disabled={sel == null} onClick={() => selected && action("Suspend", () => suspendProcess(selected.pid))}>⏸ Suspend</GlassButton>
-        <GlassButton disabled={sel == null} onClick={() => selected && inspect(selected.pid)}>🔬 Inspect</GlassButton>
+        <GlassButton variant="danger" disabled={sel == null} onClick={() => selected && kill(selected.pid, selected.name)}><span className="btn-ico"><Icon name="x" size={14} /> End task</span></GlassButton>
+        <GlassButton disabled={sel == null} onClick={() => selected && action("Suspend", () => suspendProcess(selected.pid))}><span className="btn-ico"><Icon name="pause" size={14} /> Suspend</span></GlassButton>
+        <GlassButton disabled={sel == null} onClick={() => selected && inspect(selected.pid)}><span className="btn-ico"><Icon name="inspector" size={14} /> Inspect</span></GlassButton>
         {note && <span className="pill ok">{note}</span>}
         <div style={{ flex: 1 }} />
         <span className="dim">{rows.length} processes · right-click for actions</span>

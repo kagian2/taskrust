@@ -3,6 +3,7 @@ import { useUI } from "../store/ui";
 import { useLoader } from "../lib/useLoader";
 import { inspectProcess } from "../lib/ipc";
 import { Panel } from "../components/Panel";
+import { Icon } from "../components/Icon";
 import { DataTable, Column } from "../components/DataTable";
 import { bytes } from "../lib/format";
 
@@ -15,7 +16,7 @@ export function Inspector() {
   );
 
   if (pid == null)
-    return <div className="placeholder"><div><div className="big-ico">🔬</div><h3>No process selected</h3><p>Right-click a process → <b>Inspect</b>, or use the command palette.</p></div></div>;
+    return <div className="placeholder"><div><div className="big-ico"><Icon name="inspector" size={40} /></div><h3>No process selected</h3><p>Right-click a process → <b>Inspect</b>, or use the command palette.</p></div></div>;
 
   const g = data?.general ?? {};
   const modules = data?.modules ?? [];
